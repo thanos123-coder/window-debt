@@ -1,0 +1,49 @@
+{
+  "reports": [
+    {
+      "id": "Mon",
+      "start": 0,
+      "end": 10,
+      "cutoff": 12,
+      "cost": 3
+    },
+    {
+      "id": "Tue",
+      "start": 10,
+      "end": 20,
+      "cutoff": 21,
+      "cost": 2
+    }
+  ],
+  "events": [
+    {
+      "id": "a",
+      "at": 1,
+      "arrived": 13,
+      "amount": 7
+    },
+    {
+      "id": "b",
+      "at": 2,
+      "arrived": 14,
+      "amount": -2
+    },
+    {
+      "id": "c",
+      "at": 10,
+      "arrived": 22,
+      "amount": 3
+    },
+    {
+      "id": "d",
+      "at": 3,
+      "arrived": 12,
+      "amount": 12
+    }
+  ],
+  "plan": [
+    {
+      "budget": 3
+    }
+  ]
+}

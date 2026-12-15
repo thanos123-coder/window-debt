@@ -1,0 +1,34 @@
+{
+  "name": "Window Debt",
+  "slug": "window-debt",
+  "job": "Measure which reports actually changed because of late arrivals and prioritize corrections under a rerun budget.",
+  "category": "Engineering and data",
+  "color": "#584299",
+  "tint": "#eeeaff",
+  "story": "A reporting engineer has enough processing time to rerun only one release. Two late events add 7 and subtract 2 for Monday while Tuesday missed 3. Prioritize material net corrections.",
+  "tables": {
+    "reports": "id names a publication, start and end define event ticks in a half-open range, cutoff is inclusive arrival time, cost is positive rerun units.",
+    "events": "id is unique, at is event tick, arrived is receipt tick and amount is signed.",
+    "plan": "One row gives budget in whole units."
+  },
+  "method": "For each report split matching events by arrival. Preserve late records and net correction. Use integer knapsack over report costs to maximize total absolute correction within budget, retaining the chosen IDs. Bound the number of budget states.",
+  "handoff": "Read published and corrected values alongside the late evidence. Send the proposed reruns to the pipeline owner. Try another budget to locate expensive omissions.",
+  "limits": "Overlapping reports are independently valuable in this model. A rerun sees all supplied records. No inference about future arrivals.",
+  "checks": "A receipt at cutoff is included. Opposing amounts offset. Two smaller repairs may beat one large repair.",
+  "pilot": "Replay a past late-data week and compare recovered absolute error per processing unit with rerunning chronologically.",
+  "review": {
+    "change": "Every efficient spending level now shows the corresponding report selection.",
+    "guide": "Match the cost in frontierChoices to the recovery frontier. A complete row shows all report IDs at that budget.",
+    "test": "At cost 2 the selected report is Tue. At cost 3 it changes to Mon, and at cost 5 both fit.",
+    "limit": "Long selection previews are marked incomplete after 200 items or a cumulative text budget. Set the exact cost as the budget for a full selection."
+  },
+  "upgrade": {
+    "table": "frontier",
+    "title": "Price each improvement in recovery",
+    "guide": "Find the lowest spend that yields your preferred recovered amount. Set the budget to that cost and recalculate to see the reports to rerun. Steps can replace earlier choices.",
+    "example": "At cost 2 the best correction is 3. At cost 3 it rises to 5. A cap of 5 covers both reports for 8.",
+    "change": "Added every efficient budget step and a minimum-spend tie break when two plans recover the same amount.",
+    "limit": "The objective sums absolute corrections by report. One late event may affect more than one report."
+  },
+  "tip": "Check events outside the reporting windows before spending the rerun budget. An event exactly at a window’s end belongs to the next window if one exists."
+}

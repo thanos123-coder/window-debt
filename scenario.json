@@ -1,0 +1,72 @@
+{
+  "title": "Monday closes one tick later",
+  "note": "Move Monday’s cutoff from 12 to 13. The 7 arrives on time, leaving a correction of −2, so Tuesday’s correction of 3 now wins the rerun budget.",
+  "input": {
+    "reports": [
+      {
+        "id": "Mon",
+        "start": 0,
+        "end": 10,
+        "cutoff": 13,
+        "cost": 3
+      },
+      {
+        "id": "Tue",
+        "start": 10,
+        "end": 20,
+        "cutoff": 21,
+        "cost": 2
+      }
+    ],
+    "events": [
+      {
+        "id": "a",
+        "at": 1,
+        "arrived": 13,
+        "amount": 7
+      },
+      {
+        "id": "b",
+        "at": 2,
+        "arrived": 14,
+        "amount": -2
+      },
+      {
+        "id": "c",
+        "at": 10,
+        "arrived": 22,
+        "amount": 3
+      },
+      {
+        "id": "d",
+        "at": 3,
+        "arrived": 12,
+        "amount": 12
+      }
+    ],
+    "plan": [
+      {
+        "budget": 3
+      }
+    ]
+  },
+  "table": "reports",
+  "expected": [
+    {
+      "id": "Mon",
+      "cost": 3,
+      "published": 19,
+      "correction": -2,
+      "corrected": 17,
+      "rerun": false
+    },
+    {
+      "id": "Tue",
+      "cost": 2,
+      "published": 0,
+      "correction": 3,
+      "corrected": 3,
+      "rerun": true
+    }
+  ]
+}
